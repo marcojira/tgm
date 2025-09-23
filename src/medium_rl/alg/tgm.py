@@ -91,7 +91,9 @@ def gen_traj(run_state: RunState, forward: Callable, policy_fn: Callable, env: S
 
     # This accumulates transitions to create a subtrajectory of shape T x B x ...
     run_state, sub_traj_batch = jax.lax.scan(_env_step, run_state, jnp.arange(env.max_len))
-    sub_traj_batch = jax.tree_util.tree_map(lambda x: x.swapaxes(0, 1), sub_traj_batch)  # [B, T, ...]
+    sub_traj_batch = jax.tree_util.tree_map(
+        lambda x: x.swapaxes(0, 1), sub_traj_batch
+    )  # [B, T, ...]
 
     # Reset environments
     rng, reset_rng = jax.random.split(run_state.rng)
